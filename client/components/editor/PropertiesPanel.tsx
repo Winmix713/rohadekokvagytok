@@ -1,34 +1,26 @@
 import * as React from "react";
-import { useState, useCallback } from "react";
+import { useCallback } from "react";
 import { Undo2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useInspector } from "@/hooks/use-inspector";
 import { BreakpointSelector } from "./panels/BreakpointSelector";
-import { AccordionSections } from "./panels/AccordionSections";
-import { TailwindOutput } from "./panels/TailwindOutput";
+import { TabsContainer, type TabType } from "./panels/TabsContainer";
+import { EditTab } from "./panels/EditTab";
+import { PromptTab } from "./panels/PromptTab";
+import { CodeTab } from "./panels/CodeTab";
 import { BreakpointValue } from "./core/useBreakpointConfig";
 
 /**
- * PropertiesPanel - Refactored version using extracted sub-components
- * Now much simpler and more maintainable with clear separation of concerns
+ * PropertiesPanel - Enhanced Inspector Panel with Tab System
+ * Features:
+ * - Three-tab interface: Edit, AI Prompt, Code
+ * - Complete property editing with organized sections
+ * - Real-time code generation and preview
+ * - AI-powered design suggestions (FASE 1 structure)
+ * - Full undo/redo and reset capabilities
  */
 export const PropertiesPanel: React.FC = () => {
-  const {
-    state,
-    updateState,
-    updateNestedState,
-    undo,
-    canUndo,
-    resetState,
-    generatedTailwind,
-  } = useInspector();
-
-  // Local state for accordion
-  const [expandedSections, setExpandedSections] = useState<string[]>([
-    "content",
-    "sizing",
-    "spacing",
-  ]);
+  const { state, updateState, undo, canUndo, resetState } = useInspector();
 
   const handleBreakpointChange = useCallback(
     (value: BreakpointValue) => {
@@ -37,73 +29,71 @@ export const PropertiesPanel: React.FC = () => {
     [updateState],
   );
 
-  const handleToggleSection = useCallback((section: string) => {
-    setExpandedSections((prev) =>
-      prev.includes(section)
-        ? prev.filter((s) => s !== section)
-        : [...prev, section],
-    );
+  const handleTabChange = useCallback((tab: TabType) => {
+    // Can be used for analytics or other side effects
+    console.log("Active tab:", tab);
   }, []);
 
   return (
     <div className="w-80 border-l border-white/5 bg-[#121214] h-full overflow-y-auto hidden lg:flex flex-col select-none">
       {/* HEADER */}
-      <div className="p-4 border-b border-white/5 flex items-center justify-between sticky top-0 bg-[#121214] z-10">
-        <div className="flex flex-col">
-          <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none mb-1">
-            Properties
-          </span>
-          <h3 className="text-xs font-bold tracking-tight flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-            {state.elementTag.toUpperCase()}{" "}
-            <span className="text-muted-foreground font-normal">
-              #{state.elementId.slice(0, 8)}
+      <div className="border-b border-white/5 bg-[#121214] z-10">
+        <div className="p-4 flex items-center justify-between border-b border-white/5">
+          <div className="flex flex-col">
+            <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest leading-none mb-1">
+              Properties
             </span>
-          </h3>
+            <h3 className="text-xs font-bold tracking-tight flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+              {state.elementTag.toUpperCase()}{" "}
+              <span className="text-muted-foreground font-normal">
+                #{state.elementId.slice(0, 8)}
+              </span>
+            </h3>
+          </div>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7"
+              onClick={undo}
+              disabled={!canUndo}
+              aria-label="Undo last change"
+              title="Undo"
+            >
+              <Undo2 className="w-3.5 h-3.5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-7 w-7"
+              onClick={resetState}
+              aria-label="Reset to defaults"
+              title="Reset"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+            </Button>
+          </div>
         </div>
-        <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-7 w-7"
-            onClick={undo}
-            disabled={!canUndo}
-            aria-label="Undo last change"
-            title="Undo"
-          >
-            <Undo2 className="w-3.5 h-3.5" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-7 w-7"
-            onClick={resetState}
-            aria-label="Reset to defaults"
-            title="Reset"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </Button>
+
+        {/* BREAKPOINT SELECTOR - Always visible in header */}
+        <div className="px-4 py-3 border-b border-white/5">
+          <BreakpointSelector
+            currentBreakpoint={state.breakpoint}
+            onChange={handleBreakpointChange}
+          />
         </div>
       </div>
 
-      <div className="p-4 space-y-6">
-        {/* BREAKPOINT SELECTION */}
-        <BreakpointSelector
-          currentBreakpoint={state.breakpoint}
-          onChange={handleBreakpointChange}
+      {/* TABS CONTAINER with scrollable content */}
+      <div className="flex-1 overflow-y-auto">
+        <TabsContainer
+          defaultTab="edit"
+          onTabChange={handleTabChange}
+          editTabContent={<EditTab />}
+          promptTabContent={<PromptTab />}
+          codeTabContent={<CodeTab />}
         />
-
-        {/* ACCORDION SECTIONS */}
-        <AccordionSections
-          state={state}
-          expandedSections={expandedSections}
-          onToggleSection={handleToggleSection}
-          onUpdateState={updateState}
-          onUpdateNestedState={updateNestedState}
-        />
-
-        {/* TAILWIND OUTPUT */}
-        <TailwindOutput generatedTailwind={generatedTailwind} />
       </div>
     </div>
   );
