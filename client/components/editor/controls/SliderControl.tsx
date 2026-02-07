@@ -76,14 +76,6 @@ export const SliderControl: React.FC<SliderControlProps> = React.memo(
       }
     }, [inputValue, value, min, max, onChange]);
 
-    const handleSliderChangeEnd = useCallback(
-      (newValue: number) => {
-        if (onChangeEnd) {
-          onChangeEnd(newValue);
-        }
-      },
-      [onChangeEnd],
-    );
 
     const displayValue =
       precision > 0 ? value.toFixed(precision) : Math.round(value);
