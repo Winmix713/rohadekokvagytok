@@ -35,7 +35,6 @@ export const SliderControl: React.FC<SliderControlProps> = React.memo(
     step = 1,
     unit = "",
     onChange,
-    onChangeEnd,
     className,
     "aria-label": ariaLabel,
     showInput = true,
