@@ -4,6 +4,7 @@ import cors from "cors";
 import { handleDemo } from "./routes/demo";
 import * as projectsApi from "./routes/projects";
 import * as filesApi from "./routes/files";
+import { handleAIGenerate } from "./routes/ai-generate";
 import { requestLogger } from "./middleware/logger";
 import { errorHandler } from "./middleware/errorHandler";
 
