@@ -87,12 +87,14 @@ export const useInspectorHistory = (initialState: InspectorState) => {
   }, []);
 
   // Compute whether undo/redo is available
-  const canUndo = useMemo(() => historyState.past.length > 0, [
-    historyState.past.length,
-  ]);
-  const canRedo = useMemo(() => historyState.future.length > 0, [
-    historyState.future.length,
-  ]);
+  const canUndo = useMemo(
+    () => historyState.past.length > 0,
+    [historyState.past.length],
+  );
+  const canRedo = useMemo(
+    () => historyState.future.length > 0,
+    [historyState.future.length],
+  );
 
   return {
     state: historyState.present,

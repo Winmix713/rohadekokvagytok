@@ -16,18 +16,15 @@ export const CodeTab: React.FC = React.memo(() => {
   const { generatedCode, generatedTailwind } = useInspector();
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
 
-  const handleCopy = useCallback(
-    async (text: string, section: string) => {
-      try {
-        await navigator.clipboard.writeText(text);
-        setCopiedSection(section);
-        setTimeout(() => setCopiedSection(null), 2000);
-      } catch (err) {
-        console.error("Failed to copy:", err);
-      }
-    },
-    [],
-  );
+  const handleCopy = useCallback(async (text: string, section: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedSection(section);
+      setTimeout(() => setCopiedSection(null), 2000);
+    } catch (err) {
+      console.error("Failed to copy:", err);
+    }
+  }, []);
 
   return (
     <div className="space-y-4 pb-4">
@@ -115,9 +112,7 @@ export const CodeTab: React.FC = React.memo(() => {
 
       {/* Usage Instructions */}
       <div className="bg-blue-500/5 p-3 rounded-lg border border-blue-500/20 space-y-2">
-        <h4 className="text-[9px] font-bold text-blue-400">
-          How to Use
-        </h4>
+        <h4 className="text-[9px] font-bold text-blue-400">How to Use</h4>
         <ol className="text-[8px] text-blue-300 space-y-1">
           <li>1. Customize properties in the Edit tab</li>
           <li>2. View generated code here</li>

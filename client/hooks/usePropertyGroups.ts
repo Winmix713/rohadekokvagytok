@@ -28,7 +28,12 @@ const PROPERTY_GROUPS: Record<string, PropertyGroup> = {
     id: "sizing",
     label: "Sizing",
     description: "Dimensions and constraints",
-    properties: ["size.width", "size.height", "size.maxWidth", "size.maxHeight"],
+    properties: [
+      "size.width",
+      "size.height",
+      "size.maxWidth",
+      "size.maxHeight",
+    ],
     icon: "square",
   },
   spacing: {
@@ -167,7 +172,9 @@ export const usePropertyGroups = () => {
   /**
    * Find which group a property belongs to
    */
-  const findGroupForProperty = (property: string): PropertyGroup | undefined => {
+  const findGroupForProperty = (
+    property: string,
+  ): PropertyGroup | undefined => {
     return Object.values(groups).find((group) =>
       group.properties.includes(property),
     );

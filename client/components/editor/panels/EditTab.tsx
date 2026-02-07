@@ -1,5 +1,9 @@
 import React, { useState, useCallback, useMemo } from "react";
-import { useInspector, type ElementTag, type BackgroundType } from "@/hooks/use-inspector";
+import {
+  useInspector,
+  type ElementTag,
+  type BackgroundType,
+} from "@/hooks/use-inspector";
 import { usePropertyGroups } from "@/hooks/usePropertyGroups";
 import { ContentSection } from "@/components/editor/sections/ContentSection";
 import { SizingSection } from "@/components/editor/sections/SizingSection";

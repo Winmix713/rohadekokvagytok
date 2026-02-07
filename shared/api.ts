@@ -28,7 +28,12 @@ export interface AIGenerationRequest {
 export interface AIDesignUpdate {
   elementTag?: string;
   textContent?: string;
-  size?: { width?: string; height?: string; maxWidth?: string; maxHeight?: string };
+  size?: {
+    width?: string;
+    height?: string;
+    maxWidth?: string;
+    maxHeight?: string;
+  };
   padding?: { top?: string; right?: string; bottom?: string; left?: string };
   margin?: { top?: string; right?: string; bottom?: string; left?: string };
   typography?: {

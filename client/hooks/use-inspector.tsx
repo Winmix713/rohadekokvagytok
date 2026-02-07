@@ -286,10 +286,7 @@ const generateTailwindClasses = (state: InspectorState): string => {
   // Background
   if (state.background.type === "solid" && state.background.color) {
     classes.push(`${bp}bg-[${state.background.color}]`);
-  } else if (
-    state.background.type === "linear" &&
-    state.background.gradient
-  ) {
+  } else if (state.background.type === "linear" && state.background.gradient) {
     const angle = state.background.gradient.angle ?? 90;
     const from = state.background.gradient.from;
     const to = state.background.gradient.to;
@@ -297,16 +294,11 @@ const generateTailwindClasses = (state: InspectorState): string => {
       `${bp}bg-gradient-to-r`,
       `${bp}[background:linear-gradient(${angle}deg,${from},${to})]`,
     );
-  } else if (
-    state.background.type === "radial" &&
-    state.background.gradient
-  ) {
+  } else if (state.background.type === "radial" && state.background.gradient) {
     const from = state.background.gradient.from;
     const to = state.background.gradient.to;
     const shape = state.background.gradient.shape ?? "circle";
-    classes.push(
-      `${bp}[background:radial-gradient(${shape},${from},${to})]`,
-    );
+    classes.push(`${bp}[background:radial-gradient(${shape},${from},${to})]`);
   }
 
   // Border

@@ -21,8 +21,14 @@ interface SpacingSectionProps {
     bottom: string;
     left: string;
   };
-  onPaddingChange: (side: "top" | "right" | "bottom" | "left", value: string) => void;
-  onMarginChange: (side: "top" | "right" | "bottom" | "left", value: string) => void;
+  onPaddingChange: (
+    side: "top" | "right" | "bottom" | "left",
+    value: string,
+  ) => void;
+  onMarginChange: (
+    side: "top" | "right" | "bottom" | "left",
+    value: string,
+  ) => void;
   expanded?: boolean;
   onToggleExpand?: () => void;
 }
@@ -75,7 +81,9 @@ export const SpacingSection: React.FC<SpacingSectionProps> = React.memo(
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="text-[8px] text-muted-foreground">Top</label>
+                  <label className="text-[8px] text-muted-foreground">
+                    Top
+                  </label>
                   <DebouncedInput
                     value={padding.top}
                     onChange={(value) => onPaddingChange("top", value)}
@@ -85,7 +93,9 @@ export const SpacingSection: React.FC<SpacingSectionProps> = React.memo(
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[8px] text-muted-foreground">Right</label>
+                  <label className="text-[8px] text-muted-foreground">
+                    Right
+                  </label>
                   <DebouncedInput
                     value={padding.right}
                     onChange={(value) => onPaddingChange("right", value)}
@@ -95,7 +105,9 @@ export const SpacingSection: React.FC<SpacingSectionProps> = React.memo(
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[8px] text-muted-foreground">Bottom</label>
+                  <label className="text-[8px] text-muted-foreground">
+                    Bottom
+                  </label>
                   <DebouncedInput
                     value={padding.bottom}
                     onChange={(value) => onPaddingChange("bottom", value)}
@@ -105,7 +117,9 @@ export const SpacingSection: React.FC<SpacingSectionProps> = React.memo(
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[8px] text-muted-foreground">Left</label>
+                  <label className="text-[8px] text-muted-foreground">
+                    Left
+                  </label>
                   <DebouncedInput
                     value={padding.left}
                     onChange={(value) => onPaddingChange("left", value)}
@@ -124,7 +138,9 @@ export const SpacingSection: React.FC<SpacingSectionProps> = React.memo(
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label className="text-[8px] text-muted-foreground">Top</label>
+                  <label className="text-[8px] text-muted-foreground">
+                    Top
+                  </label>
                   <DebouncedInput
                     value={margin.top}
                     onChange={(value) => onMarginChange("top", value)}
@@ -134,7 +150,9 @@ export const SpacingSection: React.FC<SpacingSectionProps> = React.memo(
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[8px] text-muted-foreground">Right</label>
+                  <label className="text-[8px] text-muted-foreground">
+                    Right
+                  </label>
                   <DebouncedInput
                     value={margin.right}
                     onChange={(value) => onMarginChange("right", value)}
@@ -144,7 +162,9 @@ export const SpacingSection: React.FC<SpacingSectionProps> = React.memo(
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[8px] text-muted-foreground">Bottom</label>
+                  <label className="text-[8px] text-muted-foreground">
+                    Bottom
+                  </label>
                   <DebouncedInput
                     value={margin.bottom}
                     onChange={(value) => onMarginChange("bottom", value)}
@@ -154,7 +174,9 @@ export const SpacingSection: React.FC<SpacingSectionProps> = React.memo(
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[8px] text-muted-foreground">Left</label>
+                  <label className="text-[8px] text-muted-foreground">
+                    Left
+                  </label>
                   <DebouncedInput
                     value={margin.left}
                     onChange={(value) => onMarginChange("left", value)}

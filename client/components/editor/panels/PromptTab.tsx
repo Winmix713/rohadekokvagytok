@@ -29,8 +29,9 @@ export const PromptTab: React.FC = React.memo(() => {
   const { isLoading, error, design, tokens, generate, clearError, reset } =
     useAIGeneration();
 
-  const [model, setModel] =
-    useState<"gpt-4o" | "gpt-4-turbo" | "gpt-3.5-turbo">("gpt-4o");
+  const [model, setModel] = useState<
+    "gpt-4o" | "gpt-4-turbo" | "gpt-3.5-turbo"
+  >("gpt-4o");
   const [customPrompt, setCustomPrompt] = useState("");
   const [lastGeneration, setLastGeneration] = useState<string | null>(null);
 
@@ -246,13 +247,25 @@ export const PromptTab: React.FC = React.memo(() => {
           );
         }
         if (designUpdate.transforms.scale !== undefined) {
-          updateNestedState("transforms", "scale", designUpdate.transforms.scale);
+          updateNestedState(
+            "transforms",
+            "scale",
+            designUpdate.transforms.scale,
+          );
         }
         if (designUpdate.transforms.skewX !== undefined) {
-          updateNestedState("transforms", "skewX", designUpdate.transforms.skewX);
+          updateNestedState(
+            "transforms",
+            "skewX",
+            designUpdate.transforms.skewX,
+          );
         }
         if (designUpdate.transforms.skewY !== undefined) {
-          updateNestedState("transforms", "skewY", designUpdate.transforms.skewY);
+          updateNestedState(
+            "transforms",
+            "skewY",
+            designUpdate.transforms.skewY,
+          );
         }
       }
 
@@ -389,7 +402,9 @@ export const PromptTab: React.FC = React.memo(() => {
               disabled={isLoading}
               className="h-auto py-2 px-2 text-left flex flex-col items-start gap-1 border-white/10 hover:bg-white/5"
             >
-              <span className="text-[10px] font-semibold">{template.label}</span>
+              <span className="text-[10px] font-semibold">
+                {template.label}
+              </span>
               <span className="text-[8px] text-muted-foreground">
                 {template.description}
               </span>

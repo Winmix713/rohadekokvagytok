@@ -106,11 +106,7 @@ export const ContentSection: React.FC<ContentSectionProps> = React.memo(
                 </SelectTrigger>
                 <SelectContent className="bg-[#1a1a1c] border-white/10">
                   {AVAILABLE_TAGS.map((tag) => (
-                    <SelectItem
-                      key={tag}
-                      value={tag}
-                      className="text-xs"
-                    >
+                    <SelectItem key={tag} value={tag} className="text-xs">
                       &lt;{tag}&gt;
                     </SelectItem>
                   ))}
@@ -135,7 +131,8 @@ export const ContentSection: React.FC<ContentSectionProps> = React.memo(
             {/* Link Input (optional) */}
             <div className="space-y-2">
               <label className="text-[9px] font-bold text-muted-foreground block">
-                Link (href) <span className="text-muted-foreground/50">optional</span>
+                Link (href){" "}
+                <span className="text-muted-foreground/50">optional</span>
               </label>
               <DebouncedInput
                 value={link}

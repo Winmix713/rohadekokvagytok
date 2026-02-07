@@ -71,7 +71,9 @@ export const SizingSection: React.FC<SizingSectionProps> = React.memo(
                   className="h-8 text-xs bg-[#1e1e20]"
                   aria-label="Element width"
                 />
-                <div className="text-[8px] text-muted-foreground">px, %, or auto</div>
+                <div className="text-[8px] text-muted-foreground">
+                  px, %, or auto
+                </div>
               </div>
               <div className="space-y-2">
                 <label className="text-[9px] font-bold text-muted-foreground block">
@@ -84,7 +86,9 @@ export const SizingSection: React.FC<SizingSectionProps> = React.memo(
                   className="h-8 text-xs bg-[#1e1e20]"
                   aria-label="Element height"
                 />
-                <div className="text-[8px] text-muted-foreground">px, %, or auto</div>
+                <div className="text-[8px] text-muted-foreground">
+                  px, %, or auto
+                </div>
               </div>
             </div>
 

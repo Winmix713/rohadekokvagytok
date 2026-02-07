@@ -80,9 +80,7 @@ export const BoxModelVisualizer: React.FC<BoxModelVisualizerProps> = React.memo(
             padding: `${marginValues.top}px ${marginValues.right}px ${marginValues.bottom}px ${marginValues.left}px`,
           }}
           onClick={
-            interactive && onSideClick
-              ? () => onSideClick("top")
-              : undefined
+            interactive && onSideClick ? () => onSideClick("top") : undefined
           }
         >
           {/* Padding Layer */}

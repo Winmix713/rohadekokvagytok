@@ -132,10 +132,7 @@ export const handleAIGenerate: RequestHandler<
       });
     }
 
-    if (
-      !model ||
-      !["gpt-4o", "gpt-4-turbo", "gpt-3.5-turbo"].includes(model)
-    ) {
+    if (!model || !["gpt-4o", "gpt-4-turbo", "gpt-3.5-turbo"].includes(model)) {
       return res.status(400).json({
         success: false,
         error: "Invalid model specified",
@@ -174,8 +171,7 @@ export const handleAIGenerate: RequestHandler<
     });
 
     // Extract response content
-    const responseContent =
-      completion.choices[0]?.message?.content || "";
+    const responseContent = completion.choices[0]?.message?.content || "";
     if (!responseContent) {
       return res.status(500).json({
         success: false,
@@ -219,9 +215,7 @@ export const handleAIGenerate: RequestHandler<
     return res.status(500).json({
       success: false,
       error:
-        error instanceof Error
-          ? error.message
-          : "Failed to generate design",
+        error instanceof Error ? error.message : "Failed to generate design",
     });
   }
 };

@@ -76,7 +76,6 @@ export const SliderControl: React.FC<SliderControlProps> = React.memo(
       }
     }, [inputValue, value, min, max, onChange]);
 
-
     const displayValue =
       precision > 0 ? value.toFixed(precision) : Math.round(value);
 
