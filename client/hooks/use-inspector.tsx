@@ -8,42 +8,124 @@ import {
   useContext,
 } from "react";
 
+/**
+ * HTML Element Tag Union Type
+ * Supported semantic HTML tags for the inspector
+ */
+export type ElementTag =
+  | "div"
+  | "section"
+  | "article"
+  | "header"
+  | "footer"
+  | "nav"
+  | "h1"
+  | "h2"
+  | "h3"
+  | "h4"
+  | "h5"
+  | "h6"
+  | "p"
+  | "span"
+  | "button"
+  | "a"
+  | "ul"
+  | "ol"
+  | "li";
+
+/**
+ * Background Type Union
+ * Supports solid colors, linear and radial gradients
+ */
+export type BackgroundType = "solid" | "linear" | "radial";
+
+/**
+ * Extended Inspector State with complete CSS properties support
+ * Fully typed and organized by category
+ */
 export interface InspectorState {
+  // Element properties
   elementId: string;
-  elementTag: string;
+  elementTag: ElementTag;
   textContent: string;
   link: string;
-  tailwindClasses: string;
-  margin: { left: string; top: string; right: string; bottom: string };
-  padding: { left: string; top: string; right: string; bottom: string };
-  size: { width: string; height: string; maxWidth: string; maxHeight: string };
+
+  // Dimensions
+  size: {
+    width: string;
+    height: string;
+    maxWidth: string;
+    maxHeight: string;
+  };
+
+  // Spacing
+  margin: {
+    left: string;
+    top: string;
+    right: string;
+    bottom: string;
+  };
+  padding: {
+    left: string;
+    top: string;
+    right: string;
+    bottom: string;
+  };
+
+  // Typography
   typography: {
     fontFamily: string;
     fontSize: string;
     fontWeight: string;
     letterSpacing: string;
     lineHeight: string;
-    textAlign: string;
+    textAlign: "left" | "center" | "right" | "justify";
   };
-  background: { color: string; image: string };
-  border: { color: string; width: string; radius: string };
+
+  // Background with gradient support
+  background: {
+    type: BackgroundType;
+    color: string; // solid color or fallback
+    gradient?: {
+      from: string;
+      to: string;
+      angle?: number; // for linear gradients (0-360)
+      shape?: "circle" | "ellipse"; // for radial gradients
+    };
+  };
+
+  // Border styling
+  border: {
+    color: string;
+    width: string;
+    radius: string;
+  };
+
+  // 2D Transforms
   transforms: {
     translateX: number;
     translateY: number;
-    rotate: number;
-    scale: number;
-    skewX: number;
-    skewY: number;
+    rotate: number; // in degrees
+    scale: number; // 0-200 (percentage)
+    skewX: number; // in degrees
+    skewY: number; // in degrees
   };
+
+  // 3D Transforms
   transforms3d: {
     rotateX: number;
     rotateY: number;
     rotateZ: number;
-    perspective: number;
+    perspective: number; // in pixels
   };
-  opacity: number;
-  blur?: number;
-  backdropBlur?: number;
+
+  // Effects
+  opacity: number; // 0-100 (percentage)
+  blur: number; // in pixels
+  backdropBlur: number; // in pixels
+
+  // Tailwind & Breakpoints
+  tailwindClasses: string;
   breakpoint: "auto" | "base" | "sm" | "md" | "lg" | "xl" | "2xl";
 }
 
@@ -71,11 +153,14 @@ const defaultState: InspectorState = {
   elementTag: "h2",
   textContent: "Layers",
   link: "",
-  tailwindClasses:
-    "px-2 pb-3 text-[18px] md:text-[20px] font-semibold tracking-tight",
+  size: {
+    width: "",
+    height: "",
+    maxWidth: "",
+    maxHeight: "",
+  },
   margin: { left: "", top: "", right: "", bottom: "" },
   padding: { left: "2", top: "", right: "2", bottom: "3" },
-  size: { width: "", height: "", maxWidth: "", maxHeight: "" },
   typography: {
     fontFamily: "inter",
     fontSize: "18",
@@ -84,7 +169,10 @@ const defaultState: InspectorState = {
     lineHeight: "normal",
     textAlign: "left",
   },
-  background: { color: "", image: "" },
+  background: {
+    type: "solid",
+    color: "",
+  },
   border: { color: "", width: "", radius: "" },
   transforms: {
     translateX: 0,
@@ -103,6 +191,8 @@ const defaultState: InspectorState = {
   opacity: 100,
   blur: 0,
   backdropBlur: 0,
+  tailwindClasses:
+    "px-2 pb-3 text-[18px] md:text-[20px] font-semibold tracking-tight",
   breakpoint: "auto",
 };
 
@@ -116,6 +206,11 @@ export const useInspector = () => {
   return context;
 };
 
+/**
+ * Generate Tailwind classes from inspector state
+ * Supports arbitrary values for custom dimensions
+ * Applies breakpoint prefixes when needed
+ */
 const generateTailwindClasses = (state: InspectorState): string => {
   const classes: string[] = [];
   const bp =
@@ -123,16 +218,19 @@ const generateTailwindClasses = (state: InspectorState): string => {
       ? ""
       : `${state.breakpoint}:`;
 
+  // Padding
   if (state.padding.left) classes.push(`${bp}pl-${state.padding.left}`);
   if (state.padding.top) classes.push(`${bp}pt-${state.padding.top}`);
   if (state.padding.right) classes.push(`${bp}pr-${state.padding.right}`);
   if (state.padding.bottom) classes.push(`${bp}pb-${state.padding.bottom}`);
 
+  // Margin
   if (state.margin.left) classes.push(`${bp}ml-${state.margin.left}`);
   if (state.margin.top) classes.push(`${bp}mt-${state.margin.top}`);
   if (state.margin.right) classes.push(`${bp}mr-${state.margin.right}`);
   if (state.margin.bottom) classes.push(`${bp}mb-${state.margin.bottom}`);
 
+  // Sizing
   if (state.size.width) classes.push(`${bp}w-[${state.size.width}px]`);
   if (state.size.height) classes.push(`${bp}h-[${state.size.height}px]`);
   if (state.size.maxWidth)
@@ -140,6 +238,7 @@ const generateTailwindClasses = (state: InspectorState): string => {
   if (state.size.maxHeight)
     classes.push(`${bp}max-h-[${state.size.maxHeight}px]`);
 
+  // Typography
   if (state.typography.fontSize)
     classes.push(`${bp}text-[${state.typography.fontSize}px]`);
   if (state.typography.fontWeight)
@@ -151,6 +250,7 @@ const generateTailwindClasses = (state: InspectorState): string => {
   if (state.typography.textAlign)
     classes.push(`${bp}text-${state.typography.textAlign}`);
 
+  // 2D Transforms
   if (state.transforms.translateX !== 0)
     classes.push(`${bp}translate-x-[${state.transforms.translateX}px]`);
   if (state.transforms.translateY !== 0)
@@ -164,6 +264,7 @@ const generateTailwindClasses = (state: InspectorState): string => {
   if (state.transforms.skewY !== 0)
     classes.push(`${bp}skew-y-[${state.transforms.skewY}deg]`);
 
+  // 3D Transforms (requires inline styles, represented in Tailwind arbitrary values)
   if (state.transforms3d.rotateX !== 0)
     classes.push(`${bp}[transform:rotateX(${state.transforms3d.rotateX}deg)]`);
   if (state.transforms3d.rotateY !== 0)
@@ -175,36 +276,63 @@ const generateTailwindClasses = (state: InspectorState): string => {
       `${bp}[perspective:${state.transforms3d.perspective * 100}px]`,
     );
 
+  // Effects
   if (state.opacity !== 100)
     classes.push(`${bp}opacity-[${(state.opacity / 100).toFixed(2)}]`);
-
   if (state.blur && state.blur > 0) classes.push(`${bp}blur-[${state.blur}px]`);
   if (state.backdropBlur && state.backdropBlur > 0)
     classes.push(`${bp}backdrop-blur-[${state.backdropBlur}px]`);
 
-  if (state.background.color)
+  // Background
+  if (state.background.type === "solid" && state.background.color) {
     classes.push(`${bp}bg-[${state.background.color}]`);
+  } else if (state.background.type === "linear" && state.background.gradient) {
+    const angle = state.background.gradient.angle ?? 90;
+    const from = state.background.gradient.from;
+    const to = state.background.gradient.to;
+    classes.push(
+      `${bp}bg-gradient-to-r`,
+      `${bp}[background:linear-gradient(${angle}deg,${from},${to})]`,
+    );
+  } else if (state.background.type === "radial" && state.background.gradient) {
+    const from = state.background.gradient.from;
+    const to = state.background.gradient.to;
+    const shape = state.background.gradient.shape ?? "circle";
+    classes.push(`${bp}[background:radial-gradient(${shape},${from},${to})]`);
+  }
 
+  // Border
   if (state.border.color) classes.push(`${bp}border-[${state.border.color}]`);
   if (state.border.width) classes.push(`${bp}border-[${state.border.width}px]`);
   if (state.border.radius)
     classes.push(`${bp}rounded-[${state.border.radius}px]`);
 
-  return classes.filter((cls, i, arr) => arr.indexOf(cls) === i).join(" ");
+  // Remove duplicates and filter empty strings
+  return classes
+    .filter((cls, i, arr) => arr.indexOf(cls) === i && cls.trim())
+    .join(" ");
 };
 
+/**
+ * Generate semantic HTML code from inspector state
+ * Includes proper tag wrapping, link wrapper if needed, and generated classes
+ */
 const generateHTMLCode = (state: InspectorState, tailwind: string): string => {
   const tag = state.elementTag;
-  const content = state.textContent;
+  const content = state.textContent || "Content";
   const link = state.link;
   const classes = tailwind.trim();
 
+  // Wrap in link if href is provided
   if (link) {
-    return `<a href="${link}">\n  <${tag} class="${classes}">${content}</${tag}>\n</a>`;
+    return `<a href="${link}" class="inline-block">\n  <${tag} class="${classes}">\n    ${content}\n  </${tag}>\n</a>`;
   }
-  return `<${tag} class="${classes}">${content}</${tag}>`;
+
+  // Standard element
+  return `<${tag} class="${classes}">\n  ${content}\n</${tag}>`;
 };
 
+const MAX_HISTORY = 20;
 const LOCALSTORAGE_DEBOUNCE_MS = 300;
 
 export const InspectorProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -226,6 +354,7 @@ export const InspectorProvider: React.FC<{ children: React.ReactNode }> = ({
     null,
   );
 
+  // Persist state to localStorage with debounce
   useEffect(() => {
     if (debounceTimerRef.current) {
       clearTimeout(debounceTimerRef.current);
@@ -246,16 +375,25 @@ export const InspectorProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   }, [state]);
 
+  /**
+   * Update top-level state property
+   * Automatically adds current state to history (stack-based undo)
+   */
   const updateState = useCallback(
     <K extends keyof InspectorState>(key: K, value: InspectorState[K]) => {
       setState((prev) => {
-        setHistory((h) => [...h.slice(-19), prev]);
+        // Add previous state to history, keeping only last MAX_HISTORY entries
+        setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), prev]);
         return { ...prev, [key]: value };
       });
     },
     [],
   );
 
+  /**
+   * Update nested object property (e.g., padding.left, transforms.rotate)
+   * Automatically adds current state to history
+   */
   const updateNestedState = useCallback(
     <K extends keyof InspectorState>(
       key: K,
@@ -263,7 +401,8 @@ export const InspectorProvider: React.FC<{ children: React.ReactNode }> = ({
       value: any,
     ) => {
       setState((prev) => {
-        setHistory((h) => [...h.slice(-19), prev]);
+        // Add previous state to history
+        setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), prev]);
         return {
           ...prev,
           [key]: {
@@ -276,8 +415,12 @@ export const InspectorProvider: React.FC<{ children: React.ReactNode }> = ({
     [],
   );
 
+  /**
+   * Reset state to default values
+   * Clears localStorage and history
+   */
   const resetState = useCallback(() => {
-    setHistory((h) => [...h.slice(-19), state]);
+    setHistory((h) => [...h.slice(-(MAX_HISTORY - 1)), state]);
     setState(defaultState);
     try {
       localStorage.removeItem("inspector-state");
@@ -289,6 +432,10 @@ export const InspectorProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [state]);
 
+  /**
+   * Undo last state change
+   * Pops from history stack
+   */
   const undo = useCallback(() => {
     if (history.length > 0) {
       const previousState = history[history.length - 1];
@@ -301,10 +448,12 @@ export const InspectorProvider: React.FC<{ children: React.ReactNode }> = ({
     () => generateTailwindClasses(state),
     [state],
   );
+
   const generatedCode = useMemo(
     () => generateHTMLCode(state, state.tailwindClasses || generatedTailwind),
     [state, generatedTailwind],
   );
+
   const canUndo = useMemo(() => history.length > 0, [history.length]);
 
   const contextValue = useMemo<InspectorContextType>(

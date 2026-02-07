@@ -4,6 +4,7 @@ import cors from "cors";
 import { handleDemo } from "./routes/demo";
 import * as projectsApi from "./routes/projects";
 import * as filesApi from "./routes/files";
+import { handleAIGenerate } from "./routes/ai-generate";
 import { requestLogger } from "./middleware/logger";
 import { errorHandler } from "./middleware/errorHandler";
 
@@ -23,6 +24,9 @@ export function createServer() {
   });
 
   app.get("/api/demo", handleDemo);
+
+  // AI Generation route
+  app.post("/api/ai-generate", handleAIGenerate);
 
   // Projects API routes
   app.post("/api/projects", projectsApi.createProject);
