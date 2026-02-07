@@ -11,7 +11,6 @@ interface SliderControlProps {
   step?: number;
   unit?: string;
   onChange: (value: number) => void;
-  onChangeEnd?: (value: number) => void;
   className?: string;
   "aria-label"?: string;
   showInput?: boolean;
