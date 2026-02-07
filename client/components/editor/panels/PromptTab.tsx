@@ -309,12 +309,36 @@ export const PromptTab: React.FC = React.memo(() => {
 
   return (
     <div className="space-y-4 pb-4">
+      {/* Success Banner */}
+      {design && (
+        <Alert className="border-green-500/20 bg-green-500/5">
+          <Check className="h-4 w-4 text-green-500" />
+          <AlertDescription className="text-xs text-green-400">
+            Design generated successfully and applied to properties!
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {/* Error Banner */}
+      {error && (
+        <Alert className="border-red-500/20 bg-red-500/5">
+          <X className="h-4 w-4 text-red-500" />
+          <AlertDescription className="text-xs text-red-400 space-y-1">
+            <div>{error}</div>
+            {error.includes("not configured") && (
+              <div className="text-[8px] mt-2">
+                Set OPENAI_API_KEY environment variable to enable AI features.
+              </div>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
+
       {/* Info Banner */}
       <Alert className="border-blue-500/20 bg-blue-500/5">
         <Sparkles className="h-4 w-4 text-blue-500" />
         <AlertDescription className="text-xs text-blue-400">
-          AI-powered design generation. FASE 1: UI Structure. FASE 2: OpenAI
-          Integration.
+          AI-powered design generation powered by OpenAI GPT models.
         </AlertDescription>
       </Alert>
 
@@ -323,7 +347,13 @@ export const PromptTab: React.FC = React.memo(() => {
         <label className="text-[9px] font-bold text-muted-foreground block">
           AI Model
         </label>
-        <Select value={model} onValueChange={setModel}>
+        <Select
+          value={model}
+          onValueChange={(value) =>
+            setModel(value as "gpt-4o" | "gpt-4-turbo" | "gpt-3.5-turbo")
+          }
+          disabled={isLoading}
+        >
           <SelectTrigger className="h-8 text-xs bg-[#1e1e20]">
             <SelectValue placeholder="Select model..." />
           </SelectTrigger>
@@ -339,6 +369,9 @@ export const PromptTab: React.FC = React.memo(() => {
             </SelectItem>
           </SelectContent>
         </Select>
+        <div className="text-[8px] text-muted-foreground">
+          Choose the AI model for generation quality
+        </div>
       </div>
 
       {/* Template Presets */}
@@ -353,6 +386,7 @@ export const PromptTab: React.FC = React.memo(() => {
               variant="outline"
               size="sm"
               onClick={() => handleTemplateClick(template.id)}
+              disabled={isLoading}
               className="h-auto py-2 px-2 text-left flex flex-col items-start gap-1 border-white/10 hover:bg-white/5"
             >
               <span className="text-[10px] font-semibold">{template.label}</span>
@@ -372,8 +406,9 @@ export const PromptTab: React.FC = React.memo(() => {
         <Textarea
           value={customPrompt}
           onChange={(e) => setCustomPrompt(e.target.value)}
+          disabled={isLoading}
           placeholder="Describe the design you want to generate... e.g., 'A clean hero section with gradient background and bold heading'"
-          className="min-h-[120px] text-xs bg-[#1e1e20] border-white/10 resize-none"
+          className="min-h-[120px] text-xs bg-[#1e1e20] border-white/10 resize-none disabled:opacity-50"
           aria-label="Custom AI prompt"
         />
         <div className="text-[8px] text-muted-foreground">
@@ -381,23 +416,29 @@ export const PromptTab: React.FC = React.memo(() => {
         </div>
       </div>
 
-      {/* Info Box */}
-      <Alert className="border-yellow-500/20 bg-yellow-500/5">
-        <AlertCircle className="h-4 w-4 text-yellow-600" />
-        <AlertDescription className="text-[8px] text-yellow-600">
-          Future endpoint: <code className="bg-black/30 px-1">POST /api/ai-generate</code>
-        </AlertDescription>
-      </Alert>
+      {/* Token Usage Info */}
+      {tokens && (
+        <div className="bg-purple-500/5 p-2 rounded-lg border border-purple-500/20 space-y-1">
+          <div className="text-[8px] font-semibold text-purple-400">
+            Token Usage
+          </div>
+          <div className="grid grid-cols-3 gap-2 text-[8px] text-muted-foreground">
+            <div>Input: {tokens.input}</div>
+            <div>Output: {tokens.output}</div>
+            <div>Total: {tokens.total}</div>
+          </div>
+        </div>
+      )}
 
       {/* Generate Button */}
       <Button
         onClick={handleGenerate}
-        disabled={isGenerating || !customPrompt.trim()}
+        disabled={isLoading || !customPrompt.trim()}
         className="w-full bg-primary hover:bg-primary/90 text-black font-semibold h-9"
       >
-        {isGenerating ? (
+        {isLoading ? (
           <>
-            <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+            <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-black border-t-transparent" />
             Generating...
           </>
         ) : (
@@ -408,16 +449,30 @@ export const PromptTab: React.FC = React.memo(() => {
         )}
       </Button>
 
+      {/* Last Generation Info */}
+      {lastGeneration && (
+        <div className="bg-black/20 p-3 rounded-lg border border-white/5">
+          <div className="text-[8px] font-semibold text-muted-foreground mb-1">
+            Last Generation
+          </div>
+          <div className="text-[8px] text-muted-foreground italic">
+            "{lastGeneration.substring(0, 100)}
+            {lastGeneration.length > 100 ? "..." : ""}"
+          </div>
+        </div>
+      )}
+
       {/* Notes */}
       <div className="bg-black/20 p-3 rounded-lg border border-white/5 space-y-2">
         <h4 className="text-[9px] font-bold text-muted-foreground">
-          Implementation Notes
+          How It Works
         </h4>
         <ul className="text-[8px] text-muted-foreground space-y-1">
-          <li>• FASE 1: UI structure and templates</li>
-          <li>• FASE 2: Backend endpoint at /api/ai-generate</li>
-          <li>• FASE 2: OpenAI API integration</li>
-          <li>• FASE 2: Real-time design application</li>
+          <li>• Enter a design description or use a template</li>
+          <li>• Choose an AI model (GPT-4o recommended)</li>
+          <li>• Click "Generate Design" to create with OpenAI</li>
+          <li>• Design updates apply instantly to properties</li>
+          <li>• Check token usage for API cost tracking</li>
         </ul>
       </div>
     </div>
