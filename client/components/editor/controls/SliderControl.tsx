@@ -99,9 +99,8 @@ export const SliderControl: React.FC<SliderControlProps> = React.memo(
           max={max}
           step={step}
           onChange={handleSliderChange}
-          onChangeEnd={handleSliderChangeEnd}
-          aria-label={ariaLabel}
-          className="mb-2"
+          label=""
+          unit={unit}
         />
 
         {/* Number Input */}
