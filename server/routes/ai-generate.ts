@@ -95,16 +95,16 @@ function validateDesignUpdate(design: unknown): design is AIDesignUpdate {
 
   // Basic validation - check if at least some properties exist
   const hasValidProps =
-    obj.elementTag ||
-    obj.textContent ||
-    obj.size ||
-    obj.padding ||
-    obj.margin ||
-    obj.typography ||
-    obj.background ||
-    obj.border ||
-    obj.transforms ||
-    obj.transforms3d ||
+    Boolean(obj.elementTag) ||
+    Boolean(obj.textContent) ||
+    Boolean(obj.size) ||
+    Boolean(obj.padding) ||
+    Boolean(obj.margin) ||
+    Boolean(obj.typography) ||
+    Boolean(obj.background) ||
+    Boolean(obj.border) ||
+    Boolean(obj.transforms) ||
+    Boolean(obj.transforms3d) ||
     typeof obj.opacity === "number" ||
     typeof obj.blur === "number" ||
     typeof obj.backdropBlur === "number";
