@@ -25,6 +25,9 @@ export function createServer() {
 
   app.get("/api/demo", handleDemo);
 
+  // AI Generation route
+  app.post("/api/ai-generate", handleAIGenerate);
+
   // Projects API routes
   app.post("/api/projects", projectsApi.createProject);
   app.get("/api/projects", projectsApi.listProjects);
